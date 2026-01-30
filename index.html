@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para ti 💖</title>
+
+<style>
+:root{
+  --rosa:#e91e63;
+  --f1:#ffd1dc;
+  --f2:#f48fb1;
+}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle,var(--f1),var(--f2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Georgia,serif;
+  overflow:hidden;
+}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+  animation:float 8s linear infinite;
+  opacity:.7;
+}
+@keyframes float{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-10vh)}
+}
+
+/* BLOQUEO */
+#lock{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:50;
+}
+#lockBox{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+}
+input{
+  padding:10px;
+  width:200px;
+}
+
+/* CONTENEDOR */
+.container{
+  width:480px;
+  height:320px;
+  perspective:1200px;
+  position:relative;
+  display:none;
+}
+
+.hint{
+  position:absolute;
+  top:-40px;
+  width:100%;
+  text-align:center;
+  color:white;
+}
+
+/* SOBRE */
+.envelope{
+  width:100%;
+  height:100%;
+  background:#fafafa;
+  border-radius:18px;
+  box-shadow:0 25px 50px rgba(0,0,0,.35);
+  position:relative;
+  overflow:hidden;
+}
+
+/* TAPA */
+.flap{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(#f7f7f7,#e0e0e0);
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transform-origin:top;
+  transition:1.2s;
+  z-index:3;
+}
+
+/* CARTA */
+.letter{
+  position:absolute;
+  left:20px;
+  bottom:20px;
+  width:440px;
+  height:260px;
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  transform:translateY(140%);
+  transition:1.2s;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+  z-index:2;
+  overflow-y:auto;
+}
+
+.open .flap{transform:rotateX(180deg)}
+.open .letter{transform:translateY(0)}
+
+.letter h2{
+  text-align:center;
+  color:var(--rosa);
+}
+.letter p{
+  text-align:center;
+  line-height:1.6;
+}
+.signature{
+  text-align:right;
+  color:var(--rosa);
+  font-style:italic;
+}
+
+/* FOTO */
+.photo{
+  height:120px;
+  background:#eee;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+}
+
+/* BOTONES */
+button{
+  position:fixed;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:none;
+  background:var(--rosa);
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+#musicBtn{bottom:20px;right:20px}
+#printBtn{bottom:20px;left:20px}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .container{width:360px;height:260px}
+  .letter{width:320px;height:240px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BLOQUEO -->
+<div id="lock">
+  <div id="lockBox">
+    <h3>💌 Carta privada</h3>
+    <input id="pass" type="password" placeholder="Contraseña">
+    <br><br>
+    <button onclick="unlock()">🔓</button>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5e2c8e6b36.mp3">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+<button id="printBtn" onclick="window.print()">🖨️</button>
+
+<div class="container">
+  <div class="hint">Haz clic en el sobre 💌</div>
+
+  <div class="envelope" onclick="openEnvelope(event)">
+    <div class="flap"></div>
+
+    <div class="letter" onclick="event.stopPropagation()">
+      <div class="C:\Users\hecto\OneDrive\Desktop\p1"></div>
+      <h2>Para <span id="name">ti</span> 💖</h2>
+      <p>
+        Hay personas que llegan sin aviso  
+        y se vuelven importantes.
+        <br><br>
+        Pensar en ti ilumina mis días  
+        y esta carta es solo una forma  
+        de decirte lo especial que eres.
+      </p>
+      <div class="signature">Con cariño ✨</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* PASSWORD */
+const PASSWORD="amor";
+function unlock(){
+  if(pass.value===PASSWORD){
+    lock.style.display="none";
+    document.querySelector(".container").style.display="block";
+    setTimeout(()=>document.querySelector(".container").classList.add("open"),2000);
+  } else alert("Contraseña incorrecta 💔");
+}
+
+/* SOBRE */
+function openEnvelope(e){
+  e.stopPropagation();
+  document.querySelector(".container").classList.toggle("open");
+}
+
+/* CORAZONES */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=15+Math.random()*20+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},500);
+
+/* MÚSICA */
+let play=false;
+function toggleMusic(){
+  play?music.pause():music.play();
+  play=!play;
+}
+
+/* NOMBRE */
+name.textContent=prompt("¿Para quién es la carta? 💕")||"ti";
+</script>
+
+</body>
+</html>
